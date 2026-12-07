@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="assets/animated-banner.svg" width="100%" alt="Pooja Coconut Scan AI — Mobile Edge AI" />
+</div>
+
 # 🥥 Pooja Coconut Scan AI — Multimodal Edge AI Agricultural Platform
 
 <div align="center">
