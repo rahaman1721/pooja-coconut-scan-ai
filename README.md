@@ -30,7 +30,7 @@ Architected & Engineered by **[Obaidhur Rahaman](https://rahaman1721.framer.webs
 
 | Artifact | Production Link | Description |
 |---|---|---|
-| **Android APK** | [⬇️ Download Production Release v1.1.0 (Dec 2026)](https://github.com/rahaman1721/pooja-coconut-scan-ai/releases/tag/v1.1.0) | Complete 41.99 MB signed Android APK package with TFLite metadata normalization, Glossy Pill UI, PhonePe UPI & S3 30-day inspection media. |
+| **Android APK** | [⬇️ Download Production Release v1.1.0 (Dec 2026)](https://github.com/rahaman1721/pooja-coconut-scan-ai/releases/tag/v1.1.0) | Complete 42.00 MB signed Android APK package with TFLite metadata normalization, per-modality fault retake detection, Web Audio cues, Glossy Pill UI, PhonePe Business UPI & S3 30-day inspection media. |
 | **Admin Web Console** | [🌐 Live Enterprise Dashboard](https://temporary-rapid-timpani-kicvzzs.vercel.app) | Real-time scan telemetry, user geospatial mapping, quality dispute moderation & market trends. |
 
 <div align="center">
