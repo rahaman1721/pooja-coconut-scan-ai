@@ -1,0 +1,24 @@
+# Changelog — Pooja Coconut Scan AI
+
+All notable verified milestones and engineering improvements across the mobile app and cloud platform.
+
+## [v1.1.0 — Dec 2026 Release Series]
+
+### 13 Dec 2026 — Visual Overhaul, Chat Schema & Strict Isolation
+- **Gold & Diamond Card Redesign (`RechargePacksCard.jsx`, `index.css`):** Metallic Champagne Gold (`₹499`) and Midnight-Sapphire Diamond (`₹1,499`) cards with animated light sweeps, halo borders, and popup-safe PhonePe checkout fallback.
+- **Dynamic Dashboards & Unified `72px` Bottom Navigation:** Staggered `CountUp` metrics, animated Recharts trend graphs, reactive period filters (`Today / This Week / This Month / All Time`), and zero-overlap bottom nav bars across Buyer, Seller, and Guest portals.
+- **AWS `ChatMessage` AppSync Schema & Cross-User Purge:** Deployed `ChatMessage` schema and purged legacy mock conversations/locations; enforced strict `userId` scoping across Notifications, Chat, Weekly Reports, and account switching.
+- **Single-Device Auto-Logout & Strict Non-Coconut Guard:** Remote session displacement checks (`verifyActiveDeviceSession`), gallery upload fallback on web/Android (`PermissionGate`, `PhotoModal`), and corroborated `No Coconut Detected (0%)` thresholds in `coconutDetector.js` and `ProcessingView.jsx`.
+- **Quality & Build Verified:** ESLint `0` errors, Vitest `29/29` tests passed (`6` suites), Vite bundle + Gradle release APK/AAB compiled cleanly.
+
+### 11 Dec 2026 — Auth Persistence & Mobile Role Isolation
+- Fixed cold-boot splash recovery (`authStorage` synchronous seed + Cognito attribute restoration), strict mobile/admin role separation, native/web avatar capture (`avatarUpload.js`), and Delete My Account flow (`ReAuthModal`, `deleteUser`).
+- Uploaded signed `49.03 MB` APK to GitHub Release `v1.1.0`.
+
+### 10 Dec 2026 — Quota Engine, `₹0.59` Recharge Packs & Admin Recharges Hub
+- Upgraded to 3-tier unified quota (**Demo 25 free scans**, **Gold 4,000 / 4 months**, **Diamond 15,000 / 8 months**) plus cumulative `₹0.59` 2-scan micro-packs and `10s` acoustic capture.
+- Added `/admin/recharges` (`AdminRecharges.jsx`) and Admin Marketplace lock screens (`MarketplaceLockedView.jsx`, `AdminActivityLog.jsx`).
+
+### 08–09 Dec 2026 — PhonePe Business PG v2 & MobileNetV2 Vision Model
+- Deployed PhonePe PG v2 OAuth checkout, status polling, refund, and SHA-256 webhook verification serverless routes (`/api/phonepe/*`).
+- Integrated `9.11 MB` Edge Impulse `MobileNetV2 160x160` TFLite model (`TFLITE_METADATA`), per-modality fault retake isolation (`scanFaults.js`), and hands-free audio cues (`scanChime.js`).
