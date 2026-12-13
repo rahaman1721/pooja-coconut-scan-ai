@@ -32,6 +32,8 @@ Architected & Engineered by **[Obaidhur Rahaman](https://rahaman1721.framer.webs
 |---|---|---|
 | **Android APK** | [⬇️ Download Production Release v1.1.0 (Dec 11, 2026)](https://github.com/rahaman1721/pooja-coconut-scan-ai/releases/tag/v1.1.0) | Complete 49.03 MB signed Android APK package with 9.11 MB MobileNetV2 TFLite model, No-Coconut 0% rejection guard, 10s audio capture, Demo/Gold/Diamond PhonePe Business UPI v2 plans, Cognito OTP & account-deletion continuity (`29/29` Vitest tests, `0` ESLint errors). |
 | **Admin Web Console** | [🌐 Live Enterprise Dashboard](https://pooja.globaltubingscomponents.com/admin/login) | Real-time scan telemetry, S3 Photo/Video/Audio playback, user geospatial mapping, Recharged ledger, PhonePe PG v2 webhooks & quality arbitration. |
+| **Security & Privacy** | [🛡️ SECURITY.md](SECURITY.md) · [🔒 PRIVACY.md](PRIVACY.md) | AWS Cognito `PreSignUp` trigger, single-device session enforcement, PhonePe SHA-256 webhook verification & DPDP Act 2023 compliance. |
+| **Release Changelog** | [📝 CHANGELOG.md](CHANGELOG.md) | Dec 08–13 verified updates: Gold/Diamond UI overhaul, AWS `ChatMessage` AppSync schema, cross-user purge & strict `No Coconut = 0%` checks. |
 
 <div align="center">
   <br/>
