@@ -4,6 +4,13 @@ All notable verified milestones and engineering improvements across the mobile a
 
 ## [v1.1.0 — Dec 2026 Release Series]
 
+### 17 Dec 2026 — 7-Day Validity PDFs, Failed Modality Tracking & Quota Gate Fix
+- **Admin Capacity Scale (`UserInsightCard.jsx`):** Updated active user baseline from `500` to `100,000` for real-world telemetry accuracy.
+- **Visual PDF Overhaul (`PDFGenerator.js`):** Fixed `80% / MED` speedometer label overlap, added explicit `Failed: ...` modality summary, and embedded a 7-day scan validity disclaimer across Mobile & Admin PDF exports.
+- **Modality Failure Filters (`AllScans.jsx`, `ScanReportsTable.jsx`):** Added `SCN-...` Report ID lookup and `Sound Fail`, `Video Fail`, & `Photo Fail` filter chips.
+- **Video Capture & Paid-Pack Exhaustion (`VideoModal.jsx`, `VideoAnalysisCard.jsx`, `scanLimits.js`):** Added `READ_MEDIA_VIDEO`, buffered chunk flush, codec fallback playback, and explicit `"Pay Before Next Scan"` gating after paid credit exhaustion.
+- **Verified Build (`49,029,717` bytes APK):** `eslint src` (`0` err), `vitest` (`31/31` passed across `6` suites), Vite (`4,274` modules) & Gradle Release APK/AAB (`BUILD SUCCESSFUL`).
+
 ### 13 Dec 2026 — Visual Overhaul, Chat Schema & Strict Isolation
 - **Gold & Diamond Card Redesign (`RechargePacksCard.jsx`, `index.css`):** Metallic Champagne Gold (`₹499`) and Midnight-Sapphire Diamond (`₹1,499`) cards with animated light sweeps, halo borders, and popup-safe PhonePe checkout fallback.
 - **Dynamic Dashboards & Unified `72px` Bottom Navigation:** Staggered `CountUp` metrics, animated Recharts trend graphs, reactive period filters (`Today / This Week / This Month / All Time`), and zero-overlap bottom nav bars across Buyer, Seller, and Guest portals.
