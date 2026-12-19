@@ -7,7 +7,7 @@ All notable verified milestones and engineering improvements across the mobile a
 ### 18–19 Dec 2026 — JSX Audit Guard, Safe Back Navigation & Release APK Refresh
 - **Verified Code Quality & Unit Coverage (`32/32` Vitest):** Added automated JSX component definition audit (`jsxSafety.test.js`) ensuring zero undefined JSX components across all `src/*.js(x)` files alongside `eslint src` (`0` errors).
 - **Navigation, Offline Queue & Modal Hardening:** Refined `useSafeBack`, `PermissionGate`, `PhotoModal`, `VideoModal`, `ScanDashboard`, `invoiceGenerator`, `unifiedScans`, and synced `AdminQualityOverride` (`GRADE A+` override support) & `UsersTable` coordinate parsing to `pooja-admin-portal`.
-- **Signed Release APK (`48,909,040` bytes / `48.91 MB`):** Verified zero leaked credentials, `android:allowBackup="false"`, and `android:usesCleartextTraffic="false"`.
+- **Signed Release APK (`48,914,830` bytes / `48.91 MB`):** Verified zero leaked private credentials, `android:allowBackup="false"`, and `android:usesCleartextTraffic="false"`.
 
 ### 17 Dec 2026 — 7-Day Validity PDFs, Failed Modality Tracking & Quota Gate Fix
 - **Admin Capacity Scale (`UserInsightCard.jsx`):** Updated active user baseline from `500` to `100,000` for real-world telemetry accuracy.
