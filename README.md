@@ -83,11 +83,12 @@ The coconut supply chain across South India (Pollachi, Kangeyam, Thanjavur, Madu
     - **$<300\text{ Hz}$ (Dull Low Thud):** Desiccated, empty, or spoiled internal copra without cracking the shell.
 - **Multimodal Confidence Fusion**: Combines visual, video, and acoustic probability scores into an aggregate certified quality rating in under 120ms.
 
-### ⚡ Module B: Zero-Barrier Guest Mode & Onboarding
-- **Zero-Login Instant Scanning**: Anyone can download the app and immediately scan produce without entering a phone number, email, or waiting for an SMS OTP.
-- **20 Free Trial Scans**: Guest devices receive 20 complimentary full multimodal scans stored locally in SQLite.
-- **Decoupled Architecture**: Users seeking a pure diagnostic scanner can utilize the application indefinitely without engaging with the commercial marketplace.
-- **Hardware Permission Management**: Transparent, context-aware permission requests for Camera2 API, AudioRecord, and Native Storage.
+### ⚡ Module B: Zero-Barrier Guest Mode, `both` Dual-Role Mode & Session Security
+- **Zero-Login Instant Scanning**: Anyone can download the app and scan immediately without entering a phone number, email, or waiting for an SMS OTP (`/guest-dashboard`, `/scan-guest-flow`).
+- **25 Free Demo Trial Scans (`DEMO_FREE_LIMIT`)**: Guest and newly onboarded accounts receive **25 complimentary multimodal scans** tracked cleanly across sessions.
+- **Unified `both` Dual-Role Access (`Buyer + Seller`)**: In addition to dedicated `buyer` and `seller` roles (`AuthGuard.jsx`), users with **`role = 'both'`** unlock **all Buyer AND Seller route trees** inside one session (scanning, batch publishing, bargaining, escrow orders, payouts, and receipts without switching accounts).
+- **Single-Device & Plan-Tiered Session Enforcement (`deviceSessionService.js`)**: Tracks active device UUIDs in DynamoDB `UserProfile.activeSessions` (`1` active device for `guest`/`buyer`/`seller`/`both`/`demo`/`gold`, `2` simultaneous devices for `diamond` with oldest-session eviction, and `5` for `admin`).
+- **Hardware Permission Management**: Transparent, context-aware permission requests for Camera2 API, AudioRecord, GPS Location, Media Video, and Notifications (`/permissions`).
 
 ### 🔒 Module C: Privacy-by-Design & Report-Only Cloud Sync
 - **Device-Only Sandboxed Media Vault**: Raw camera photographs, video feeds, and microphone audio recordings **NEVER leave the mobile device**.
@@ -102,38 +103,21 @@ The coconut supply chain across South India (Pollachi, Kangeyam, Thanjavur, Madu
 - **Live Mandi Benchmark Indexing**: Real-time agricultural commodity prices across Pollachi, Kangeyam, Vellore, Thanjavur, and Madurai APMC markets.
 - **Golden Seller Certification**: Visual trust verification badges awarded to farms consistently supplying $>95\%$ Grade A lots.
 
-### 💳 Module E: 7-Day Escrow Fintech & Payment Integration
-- **Automated 7-Day Escrow Hold Vault**: When a commercial buyer purchases a certified lot, 100% of the funds are locked in secure platform escrow, eliminating farmer payment default risks.
-- **7-Day Inspection Buffer**: The buyer receives a mandatory 7-day physical inspection window post-delivery at their drying yard or extraction facility.
-- **Automated Direct Bank Payouts**: If no dispute is logged within 7 days, the Escrow Vault triggers an automated settlement directly into the farmer's linked bank account via Razorpay/banking rails.
-- **Dispute Lockout & Freeze**: If a quality mismatch or transit damage is reported within 7 days, escrow payouts are immediately frozen, and a formal docket is dispatched to the Vercel Admin Console for arbitration.
-- **Digital Gate Pass & Bills of Lading**: Generates PDF/printable gate passes and transit receipts (`PhysicalReceipt.jsx`) complete with batch QR codes and tax breakdowns.
+### 💳 Module E: Dual-Mode Billing, Recharge Packs & 7-Day Escrow Fintech
+- **Unified Dual-Mode Billing Adapter (`storeBillingService.js`, `/upgrade`, `/payment-success`)**:
+  - **Direct APK & Web**: **PhonePe Business UPI PG v2** OAuth checkout, order status polling, and SHA-256 webhook verification.
+  - **Google Play Store (`user_choice` mode)**: **Google Play User Choice Billing** (`@capgo/native-purchases` + native `UserChoiceBilling` Capacitor plugin + 24h external transaction reporting) letting Android Play users choose Play Billing or PhonePe UPI.
+  - **Apple App Store (`store_iap` mode)**: Native StoreKit 2 billing via `@capgo/native-purchases`.
+  - **Plans & Recharge Packs**: **Demo** (`25` free scans), Champagne **Gold** (`4,000` scans / 4 months), Midnight-Sapphire **Diamond** (`15,000` scans / 8 months, `2` devices), plus `₹0.59` / `2–50` scan top-up packs (`pooja_scan_pack_2/5/10/25`).
+- **7-Day QR Cryptographic Scan Proof (`/scan-proof/:scanId`)**: Publicly verifiable 7-day proof certificates loading from `/api/scan-proof/:scanId` with S3 signed Photo, Video, and Acoustic Audio playback plus live expiry countdowns.
+- **7-Day Escrow & Payment Tracking (`/refund-request`, `/refund-track`, `/send-money`, `/physical-receipt`)**: Automated escrow hold vault, refund workflows, PhonePe/UPI settlements, `BatchStudio` multi-region workspace, and printable PDF/QR receipts (`jsPDF` + `qrcode`).
 
-### 💻 Module F: Enterprise Admin Web Console (Live on Vercel)
-- **Live Vercel Production Deployment**: Hosted at **[https://temporary-rapid-timpani-kicvzzs.vercel.app](https://temporary-rapid-timpani-kicvzzs.vercel.app)**, sharing the same unified AWS Amplify Gen 2 serverless backend as the mobile client.
-- **Executive Telemetry & Revenue Dashboard (`/admin/dashboard`)**:
-  - Live metric widgets (`TotalRevenueCard.jsx`, `ImpressionsCard.jsx`, `UserInsightCard.jsx`, `StatCard.jsx`).
-  - Real-time gross merchandise value (GMV), active transaction counts, and weekly scan volume telemetry.
-- **Master Scan Reports Registry (`/admin/scan-reports`)**:
-  - Searchable, filterable ledger (`ScanReportsTable.jsx`) indexing every certified multimodal scan across all mobile users.
-  - Granular inspections of AI confidence scores, shell integrity indices, and acoustic resonant frequencies ($f_0$).
-- **Chief Inspector Quality Override Engine (`/admin/quality-override`)**:
-  - Authorizes certified agricultural officers to review disputed scans, examine evidence, and manually adjust/override automated AI classifications.
-- **7-Day Escrow Dispute Mediation Console (`/admin/disputes`)**:
-  - Dedicated dispute docket interface reviewing frozen payments, buyer claims, farmer dispatch records, and assigning field arbitrators.
-- **Trade Monitor & Order Flow (`/admin/trade-monitor`)**:
-  - Real-time audit of B2B transactions (`TradeLogList.jsx`), transit milestones, and digital gate pass validations.
-- **Payment & Payout Control Room (`/admin/payments`)**:
-  - Oversees active escrow holds, pending settlements, direct bank disbursements, and refund trajectories.
-- **Integrated Live Support Desk (`/admin/support`)**:
-  - Multi-channel support desk (`SupportDesk.jsx`, `SupportTicketList.jsx`, `SupportChatPanel.jsx`) providing live assistance to farmers and commercial buyers.
-- **User Directory & Golden Seller Verification (`/admin/users`)**:
-  - Multi-role directory (`UsersTable.jsx`, `UserDetailModal.jsx`) managing role elevations (Farmer, Buyer, Inspector, Admin) and awarding Golden Seller trust badges.
-- **Public Play Store Compliance Routes**:
-  - Dedicated standalone routes required for Google Play Store & Apple App Store review:
-    - `/privacy` (`PublicPrivacyPolicy.jsx`)
-    - `/terms` (`PublicTermsOfService.jsx`)
-    - `/account-deletion` (`PublicAccountDeletion.jsx` — self-service user data & account deletion).
+### 💻 Module F: Enterprise Admin Web Console (`pooja.globaltubingscomponents.com`)
+- **Live Admin Console Deployment**: Hosted at **[https://pooja.globaltubingscomponents.com/admin/login](https://pooja.globaltubingscomponents.com/admin/login)** (also accessible via `/admin/*` routes), sharing the unified **AWS Amplify Gen 2** Cognito, AppSync GraphQL, DynamoDB, and S3 backend.
+- **Executive Telemetry & Scan Registry (`/admin/dashboard`, `/admin/reports`)**: Real-time `100,000`-user scale telemetry, Recharts graphs, modality failure filters (`Photo Fail`, `Video Fail`, `Sound Fail`), and `SCN-...` lookup.
+- **Quality Override, Recharges & Disputes (`/admin/quality`, `/admin/recharges`, `/admin/payments`)**: `GRADE A+` manual inspector overrides, live subscription/recharge pack ledger (`AdminRecharges.jsx`), and marketplace feature locks (`/admin/trade`, `/admin/disputes`, `/admin/conversations`, `/admin/reviews` via `MarketplaceLockedView.jsx`).
+- **User Directory, Broadcasts & Live Support (`/admin/directory`, `/admin/broadcast`, `/admin/support`, `/admin/settings`)**: Geospatial mapping via **Leaflet / React-Leaflet**, role moderation (`buyer`, `seller`, `both`, `admin`), push notifications, and real-time AWS `ChatMessage` / `SupportTicket` desks.
+- **Public Storefront, Pricing & Compliance Routes (`/pricing`, `/contact`, `/privacy`, `/terms`, `/refund-policy`, `/account-deletion`, `/payment-return`)**: Complete Play Store, Apple App Store, PhonePe PG, and India DPDP Act 2023 compliance endpoints.
 
 ---
 
@@ -178,15 +162,15 @@ flowchart TD
 
 | Layer | Technologies & Libraries | Architectural Purpose |
 |---|---|---|
-| **Mobile Frontend** | React 19, TypeScript, Vite, Tailwind CSS | High-performance mobile client with 60fps view transitions. |
-| **Native Runtime** | Capacitor (Android & iOS) | Native Camera2 API, AudioRecord buffer, and local filesystem bridges. |
-| **Edge AI Engine** | TensorFlow Lite (INT8 Quantized), Android NNAPI | 100% offline multimodal neural network execution (Vision + Audio). |
-| **Cloud Framework** | AWS Amplify Gen 2 | Declarative serverless infrastructure-as-code. |
-| **API & Real-Time** | AWS AppSync (GraphQL) | Real-time WebSocket subscriptions and offline delta synchronization. |
-| **Database** | Amazon DynamoDB | NoSQL high-throughput storage for scan reports and B2B orders. |
-| **Object Storage** | Amazon S3 | Secure evidentiary dispute photography storage via signed URLs. |
-| **Auth & Security** | Amazon Cognito User & Identity Pools | JWT-based multi-role separation (Farmer, Buyer, Admin). |
-| **Admin Web Console** | React 19, Vercel | Real-time map telemetry, dispute arbitration, and user management. |
+| **Mobile Frontend** | React 19, Vite 7, Tailwind CSS, Framer Motion, Leaflet, Recharts | High-performance mobile client with 60fps view transitions, geospatial maps & telemetry charts. |
+| **Native Runtime** | Capacitor 8 (Android & iOS), Camera, Geolocation, Filesystem, Local Notifications, Dialog, Share | Native Camera2/Video, AudioRecord buffer, GPS reverse-geocoding & offline persistence bridges. |
+| **Edge AI Engine** | TensorFlow Lite (`MobileNetV2`), MediaPipe (`tasks-vision`, `tasks-audio`) | 100% offline multimodal inspection (`NO_COCONUT_DETECTED` guard, Photo + 6s Video + 10s Audio). |
+| **Fintech & Billing** | PhonePe Business PG v2, `@capgo/native-purchases` (Google Play UCB / StoreKit 2), Razorpay Escrow | Dual-mode digital plan billing + direct UPI marketplace escrow (`jsPDF` + `qrcode` receipts). |
+| **Cloud Framework** | AWS Amplify Gen 2, AWS Lambda (`PreSignUp`, webhook & verification handlers) | Declarative serverless backend, 1:1 Email/Mobile deduplication & signed payment webhooks. |
+| **API & Real-Time** | AWS AppSync (GraphQL), `ChatMessage` schema | Real-time WebSocket chat subscriptions and offline delta synchronization. |
+| **Database & Storage** | Amazon DynamoDB (8 models), Amazon S3 | High-throughput persistence for scans, users, orders, tickets & 7-day media proofs. |
+| **Auth & Security** | Amazon Cognito, `deviceSessionService` | JWT role RBAC (`buyer`, `seller`, `both`, `guest`, `admin`) & single/multi-device enforcement. |
+| **Admin Web Console** | React 19, Cognito Group `admin`, Vercel (`pooja.globaltubingscomponents.com`) | Geospatial telemetry, `AdminRecharges`, quality override, live support & policy routes. |
 
 ---
 
@@ -241,78 +225,80 @@ pooja-scans-app/
 
 ---
 
-## 5. Screen / Route & API Inventory
+## 5. Complete Route Inventory (`Guest`, `Buyer`, `Seller`, `both` Dual-Role & `Admin`)
 
-### Major Application Screens & Routes
+> **`both` Dual-Role Support (`AuthGuard.jsx`):** Accounts provisioned with **`role = 'both'`** bypass single-role redirects (`role !== requiredRole && role !== 'both'`) and unlock **all Buyer + Seller routes simultaneously**, alongside shared billing, proof verification, and compliance views.
 
-| Route | Component | Target Role | Primary Purpose |
+### A. Public, Guest, Billing & Compliance Routes (`AppRoutes.jsx` & `CommonRoutes.jsx`)
+
+| Route | Component | Access | Purpose |
 |---|---|---|---|
-| `/guest-dashboard` | `GuestDashboard.jsx` | Guest / Any | **Zero-login home** displaying remaining free scans and quick-scan triggers. |
-| `/scan` | `ScanFlow.jsx` | Any | Unified **Image, 30fps Video, and Acoustic Audio** scanning canvas. |
-| `/quality-report` | `QualityReport.jsx` | Any | Composite quality rating card with defect breakdowns and local export. |
-| `/home` | `buyer/Home.jsx` | Buyer | Authenticated buyer hub with recent market orders and mandi rates. |
-| `/market` | `buyer/Marketplace.jsx` | Buyer | Wholesale lot browser with geo-proximity and quality grade filters. |
-| `/bargain/:id` | `buyer/BuyerBargainPage.jsx` | Buyer | Real-time price negotiation and counter-offer proposal interface. |
-| `/order-tracking` | `buyer/OrderTracking.jsx` | Buyer | Real-time transit milestone viewer with 7-day inspection timer. |
-| `/seller/home` | `seller/SellerHome.jsx` | Seller | Farmer dashboard showing active batch listings and incoming bids. |
-| `/seller/add-batch` | `seller/SellerAddBatch.jsx` | Seller | 1-Click conversion of an AI scan certificate into a wholesale listing. |
-| `/seller/payouts` | `seller/Payouts.jsx` | Seller | 7-day escrow hold status and direct bank account payout ledger. |
+| `/` | `Splash.jsx` | Public | Cold-boot session recovery & role-aware initial routing |
+| `/permissions` | `PermissionsScreen.jsx` | Public | Camera, Microphone, Location, Media & Notification gate |
+| `/guest-dashboard` | `GuestDashboard.jsx` | Guest / Any | Zero-login scanner dashboard tracking `25` free Demo scans |
+| `/guest-market` · `/guest-profile` | `GuestLockedPage.jsx` | Guest | Auth-gated prompts previewing marketplace & profile tabs |
+| `/onboarding` | `Onboarding.jsx` | Public | Cognito OTP sign-up / login (`buyer`, `seller`, `both`) & account restore |
+| `/scan-guest-flow` · `/role-select` | `ScanFlow.jsx` | Guest | Guided 3-step guest multimodal AI inspection workflow |
+| `/quality-report` | `QualityReport.jsx` | Any | Certified multimodal quality report with `7`-day PDF export |
+| `/scan-proof` · `/scan-proof/:scanId` | `ScanProofPage.jsx` | Public / QR | `7`-day verifiable scan proof viewer with S3 Photo/Video/Audio playback |
+| `/upgrade` | `UpgradeSubscription.jsx` | Guest / Buyer / Both / Seller | Demo / Gold / Diamond plans & scan recharge pack store (`PhonePe` / `Play UCB` / `Apple IAP`) |
+| `/payment-success` | `PaymentSuccess.jsx` | Guest / Buyer / Both / Seller | Real verified PhonePe PG v2 return & quota unlock screen |
+| `/privacy` · `/terms` | `PrivacyPolicy.jsx` / `LegalPages.jsx` | Public | Google Play, Apple App Store & India DPDP Act 2023 disclosures |
+| `/refund-policy` · `/cookie-policy` | `LegalPages.jsx` | Public | Recharge cancellation, refund terms & session storage disclosure |
+| `/account-deletion` | `LegalPages.jsx` | Public | Self-service account & PII deletion request route |
+| `/error` | `ErrorScreen` | Public | Graceful 404 & navigation recovery screen |
 
-### Enterprise Admin Web Console Routes (Vercel Deployed)
+### B. Buyer Role Routes (Also Unlocked for **`both`** Dual-Role Mode — `BuyerRoutes.jsx`)
 
-| Route | Component | Access Role | Operational Purpose |
+| Route | Component | Purpose |
+|---|---|---|
+| `/home` · `/market` | `Home.jsx` · `Marketplace.jsx` | Buyer home hub & wholesale coconut lot marketplace |
+| `/add-batch` | `BatchStudio.jsx` | Multi-region crop batch creator & lot configurator |
+| `/scan` · `/all-scans` | `ScanFlow.jsx` · `AllScans.jsx` | Multimodal scanner & filterable `SCN-...` scan vault (`Photo/Video/Sound Fail` filters) |
+| `/history` · `/weekly-report` | `History.jsx` · `WeeklyReport.jsx` | Order/scan audit trail & animated Recharts weekly analytics |
+| `/bargain` · `/p2p-chat` · `/p2p-chat-detail` | `BuyerBargainPage.jsx` · `Conversations.jsx` · `BuyerChat.jsx` | Real-time counter-offer negotiation & AppSync P2P buyer–seller messaging |
+| `/send-money` · `/tracking` · `/shipping` | `SendMoney.jsx` · `OrderTracking.jsx` · `ShippingManifest.jsx` | Escrow payments, live dispatch tracking & logistics manifest |
+| `/physical-receipt` | `PhysicalReceipt.jsx` | Printable QR gate-pass & itemized settlement receipt |
+| `/refund-request` · `/refund-track` | `RefundRequest.jsx` · `RefundTrack.jsx` | 7-day inspection refund claim submission & status tracker |
+| `/rate-order` · `/notifications` · `/chat` · `/profile` | `OrderRating.jsx` · `BuyerNotifications.jsx` · `BuyerChatSupport.jsx` · `Profile.jsx` | Supplier rating, push alerts, admin support desk & buyer account settings |
+
+### C. Seller Role Routes (Also Unlocked for **`both`** Dual-Role Mode — `SellerRoutes.jsx`)
+
+| Route | Component | Purpose |
+|---|---|---|
+| `/seller` · `/seller/home` | `SellerHome.jsx` | Farmer/Seller cockpit with live yield, scan & revenue telemetry |
+| `/seller/scan` · `/seller/all-scans` | `ScanFlow.jsx` · `AllScans.jsx` | Seller multimodal grading scanner & complete lot inspection registry |
+| `/seller/listings` · `/seller/listings/new` | `SellerListings.jsx` · `SellerAddBatch.jsx` | Wholesale batch catalog & 1-click scan-to-listing publisher |
+| `/seller/orders` · `/seller/negotiation` | `SellerOrders.jsx` · `SellerNegotiation.jsx` | Incoming B2B order management & buyer counter-offer approvals |
+| `/seller/earnings` · `/seller/payouts` | `SellerEarnings.jsx` · `Payouts.jsx` | Net earnings telemetry & 7-day escrow bank payout ledger |
+| `/seller/weekly-report` · `/seller/certificate` | `SellerWeeklyReport.jsx` · `GoldenSellerCertificate.jsx` | Weekly farmer performance report & verified Golden Seller badge certificate |
+| `/seller/p2p-chat` · `/seller/p2p-chat-detail` · `/seller/chat` | `SellerConversations.jsx` · `SellerChat.jsx` · `SellerChatSupport.jsx` | Direct buyer P2P threads & live Admin support channel |
+| `/seller/notifications` · `/seller/profile` · `/seller/premium` | `SellerNotifications.jsx` · `SellerProfile.jsx` · `SellerPremium.jsx` | Seller alert feed, bank/UPI profile settings & seller subscription plans |
+
+### D. Enterprise Admin Web Console & Mobile Admin Routes (`pooja-admin` & `AdminRoutes.jsx`)
+
+| Route | Component | Access / State | Operational Purpose |
 |---|---|---|---|
-| `/admin/login` | `AdminLogin.jsx` | Super Admin / Inspector | Secure administrative gateway with session expiry guards. |
-| `/admin/dashboard` | `AdminDashboard.jsx` | Admin | Real-time GMV, active users, weekly scan charts & revenue metrics. |
-| `/admin/scan-reports` | `ScanReportsPage.jsx` | Inspector / Admin | Complete searchable ledger of certified scans with acoustic & visual scores. |
-| `/admin/quality-override` | `AdminQualityOverride.jsx` | Chief Inspector | Manual review and override interface for flagged or disputed lots. |
-| `/admin/disputes` | `Disputes.jsx` | Arbitrator / Admin | **7-Day Escrow Dispute Mediation** console to review claims and freeze/release funds. |
-| `/admin/trade-monitor` | `TradeMonitor.jsx` | Operations | Real-time tracking of active marketplace contracts and digital gate passes. |
-| `/admin/payments` | `AdminPayments.jsx` | Finance | Escrow hold monitoring, automated bank disbursements, and refund processing. |
-| `/admin/users` | `UserDirectory.jsx` | Admin | User database, role modifications, and Golden Seller badge approvals. |
-| `/admin/support` | `SupportDesk.jsx` | Support Team | Live customer support chat and ticket handling for farmers/buyers. |
-| `/privacy` | `PublicLegalPages.jsx` | Public | Google Play / App Store mandatory privacy disclosures. |
-| `/terms` | `PublicLegalPages.jsx` | Public | B2B marketplace trading terms and escrow conditions. |
-| `/account-deletion` | `PublicLegalPages.jsx` | Public | Self-service user account and data deletion compliant with DPDP & GDPR. |
+| `/pricing` · `/contact` · `/payment-return` | `PublicLandingPage.jsx` · `PublicPaymentReturn.jsx` | Public Web (`pooja.globaltubingscomponents.com`) | Live product pricing, support contact & PhonePe return handler |
+| `/privacy` · `/terms` · `/refund-policy` · `/account-deletion` | `PublicLegalPages.jsx` · `PublicLandingPage.jsx` | Public Web | Play Store, Apple App Store & PhonePe PG compliance URLs |
+| `/admin/login` | `AdminLogin.jsx` | Public | Cognito `admin`-group verified portal authentication |
+| `/admin` · `/admin/dashboard` | `AdminDashboard.jsx` | Protected (`admin`) | `100,000`-user scale KPIs, live scan telemetry & weekly analytics |
+| `/admin/reports` · `/admin/quality` | `ScanReportsPage.jsx` · `AdminQualityOverride.jsx` | Protected (`admin`) | Modality failure filters, `SCN-...` lookup & `GRADE A+` manual overrides |
+| `/admin/recharges` · `/admin/payments` | `AdminRecharges.jsx` · `AdminPayments.jsx` | Protected (`admin`) | Gold/Diamond & scan-pack recharge ledger + payout/escrow tracking |
+| `/admin/directory` · `/admin/broadcast` | `UserDirectory.jsx` · `AdminNotifications.jsx` | Protected (`admin`) | Geospatial Leaflet map directory (`buyer`/`seller`/`both`) & push broadcasts |
+| `/admin/support` · `/admin/settings` | `SupportDesk.jsx` · `AdminSettings.jsx` | Protected (`admin`) | Live customer support ticket queue & platform configuration |
+| `/admin/trade` · `/admin/disputes` · `/admin/conversations` · `/admin/reviews` | `MarketplaceLockedView.jsx` / Mobile `AdminRoutes` | Protected (`admin`) | Trade monitor, escrow disputes, P2P audits & reviews *(guarded by Marketplace lock toggle on web console)* |
 
-### Core GraphQL Operations & Database Models
+### E. Core AWS AppSync / DynamoDB Data Models (`amplify/data/resource.ts`)
 
-```graphql
-# Primary Data Models in AWS AppSync / DynamoDB
-type ScanReport @model @auth(rules: [{ allow: owner }, { allow: groups, groups: ["Admins"] }]) {
-  id: ID!
-  farmerId: String!
-  compositeGrade: String! # GRADE_A, GRADE_B, REJECT
-  shellIntegrityScore: Float!
-  fungalRisk: String!
-  acousticFrequencyHz: Float!
-  waterVolumeEstimate: String!
-  geoHash: String!
-  localImageHash: String!
-  createdAt: AWSDateTime!
-}
-
-type MarketplaceListing @model @auth(rules: [{ allow: owner }, { allow: private, operations: [read] }]) {
-  id: ID!
-  sellerId: String!
-  lotVolumeNuts: Int!
-  weightMetricTonnes: Float!
-  basePricePerNut: Float!
-  grade: String!
-  locationCity: String!
-  escrowStatus: String! # AVAILABLE, LOCKED_IN_ESCROW, SETTLED
-}
-
-type OrderEscrow @model @auth(rules: [{ allow: owner }, { allow: groups, groups: ["Admins"] }]) {
-  id: ID!
-  listingId: String!
-  buyerId: String!
-  sellerId: String!
-  amountINR: Float!
-  escrowState: String! # HELD_IN_ESCROW, DISPUTED, RELEASED_TO_FARMER
-  inspectionDeadline: AWSDateTime! # 7-day timestamp
-}
-```
+1. **`UserProfile`** — `userId`, `email`, `phone`, `role` (`buyer` | `seller` | `both` | `guest` | `admin`), `subscriptionPlan` (`demo` | `gold` | `diamond`), `subscriptionGrantId`, `subscriptionScansTotal`, `subscriptionExpiresAt`, `activeSessions`, `accountCreatedMonth`
+2. **`Inspection`** — `inspectionId`, `tradeId`, `aiGradeScore`, `aiGradeLabel`, `moistureLevel`, `shellIntegrity`, `defectPercentage`, `imageUrl`, `videoUrl`, `audioUrl`, `reportDataUrl`, `isApproved`
+3. **`Trade`** — `tradeId`, `buyerId`, `sellerId`, `coconutVariety`, `quantityKg`, `pricePerKg`, `totalAmount`, `status`, `aiGradeScore`, `aiGradeDetails`
+4. **`EscrowPayment`** — `paymentId`, `tradeId`, `buyerId`, `sellerId`, `amount`, `status` (`initiated` | `held` | `released` | `refunded` | `disputed`), `platformFee`, `gstOnFee`, `netSellerAmount`
+5. **`Notification`** — `notificationId`, `userId`, `title`, `message`, `type`, `isRead`, `relatedTradeId`
+6. **`Shipment`** — `shipmentId`, `tradeId`, `buyerId`, `sellerId`, `driverName`, `vehicleNumber`, `status`, `currentLocationLat`, `currentLocationLng`
+7. **`SupportTicket`** — `ticketId`, `userId`, `subject`, `description`, `status`, `priority`, `evidenceUrls`, `refundAmount`
+8. **`ChatMessage`** — `messageId`, `convoId`, `senderId`, `recipientId`, `text`, `offerPrice`, `batchName`, `timestamp`
 
 ---
 
@@ -373,14 +359,14 @@ npx cap open android
 **Languages:** Tamil · English · Hindi  
 
 - **Project Verified Impact (`pooja-coconut-scan-ai`):** Offline-first 3-step AI inspection (Photo + 6s 360° Video + 10s Acoustic Tap Sound) with MobileNetV2 TFLite, NO_COCONUT_DETECTED 0% guard, Cognito 1:1 Email/Mobile PreSignUp Lambda, PhonePe PG v2 billing, hardened AndroidManifest (targetSdk 36), and 32/32 Vitest verification.
-- **Immediate Availability (`0` Days Notice):** Actively seeking full-time, hybrid, on-site, or remote roles:
+- **Career Transition — Immediate Joining (Currently Working):** Seeking a stronger **career growth opportunity** and ready for an **immediate / fast-track transition** across full-time, hybrid, on-site, or remote roles:
   - **Priority 1 (India):** **Chennai · Madurai · Coimbatore · Tamil Nadu · Bengaluru**
   - **Priority 2 (APAC):** **Singapore** *(Open to relocation / remote)*
   - **Priority 3 (GCC):** **Dubai (UAE) · Abu Dhabi · Saudi Arabia (Riyadh / Jeddah / KSA)**
 
 <div align="center">
 
-[![Immediate Joiner](https://img.shields.io/badge/Notice_Period-Immediate_Joiner_(0_Days)-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](mailto:rahaman171920@gmail.com)
+[![Career Switch](https://img.shields.io/badge/Career_Switch-Immediate_Transition-10B981?style=for-the-badge&logo=checkmarx&logoColor=white)](mailto:rahaman171920@gmail.com)
 [![Portfolio](https://img.shields.io/badge/Portfolio-rahaman1721.framer.website-6366F1?style=for-the-badge&logo=framer&logoColor=white)](https://rahaman1721.framer.website)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-obaidhur--rahaman--1721z-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/obaidhur-rahaman-1721z)
 [![Email](https://img.shields.io/badge/Email-rahaman171920@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:rahaman171920@gmail.com)

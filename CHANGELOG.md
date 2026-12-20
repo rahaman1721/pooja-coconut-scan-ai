@@ -4,6 +4,12 @@ All notable verified milestones and engineering improvements across the mobile a
 
 ## [v1.1.0 — Dec 2026 Release Series]
 
+### 20 Dec 2026 — Dual-Role `both` Routing, Store Billing Adapter & 7-Day QR Scan Proof
+- **`both` Dual Buyer + Seller Mode (`AuthGuard.jsx`):** Unlocked simultaneous Buyer (`/home`, `/market`, `/add-batch`, `/physical-receipt`, `/refund-request`) and Seller (`/seller/*`, `/seller/premium`, `/seller/all-scans`) route access under a single authenticated session alongside `25`-scan Demo guest onboarding.
+- **Dual-Mode Store Billing (`storeBillingService.js`):** Integrated **PhonePe Business UPI PG v2**, **Google Play User Choice Billing** (`@capgo/native-purchases` + `UserChoiceBilling`), and **Apple StoreKit 2** across `/upgrade` (`UpgradeSubscription.jsx`) and `/payment-success` (`PaymentSuccess.jsx`).
+- **Cryptographic 7-Day Scan Proof (`/scan-proof/:scanId`):** Added shareable QR verification viewer (`ScanProofPage.jsx`) backed by `/api/scan-proof/:scanId` and AWS S3 Photo/Video/Audio playback.
+- **Enterprise Admin Console Sync (`pooja.globaltubingscomponents.com`):** Added public landing/compliance routes (`/pricing`, `/contact`, `/payment-return`) and protected Admin controls (`/admin/reports`, `/admin/quality`, `/admin/recharges`, `/admin/directory`, `/admin/payments`, `/admin/support`, `/admin/broadcast`).
+
 ### 18–19 Dec 2026 — JSX Audit Guard, Safe Back Navigation & Release APK Refresh
 - **Verified Code Quality & Unit Coverage (`32/32` Vitest):** Added automated JSX component definition audit (`jsxSafety.test.js`) ensuring zero undefined JSX components across all `src/*.js(x)` files alongside `eslint src` (`0` errors).
 - **Navigation, Offline Queue & Modal Hardening:** Refined `useSafeBack`, `PermissionGate`, `PhotoModal`, `VideoModal`, `ScanDashboard`, `invoiceGenerator`, `unifiedScans`, and synced `AdminQualityOverride` (`GRADE A+` override support) & `UsersTable` coordinate parsing to `pooja-admin-portal`.
