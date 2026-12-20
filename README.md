@@ -376,8 +376,7 @@ npx cap open android
 
 </div>
 
-### 🔍 ATS Search Tags & Hiring Hashtags
-#MobileAppDeveloper #HybridAppDeveloper #Capacitor #React19 #TensorFlowLite #EdgeAI #AndroidDeveloper #AWSAmplify #PhonePeUPI #ChennaiJobs #MaduraiJobs #SingaporeJobs #DubaiJobs #SaudiArabiaJobs #ImmediateJoiner
+<!-- Technical & Role Keywords: MobileAppDeveloper, HybridAppDeveloper, Capacitor, React19, TensorFlowLite, EdgeAI, AndroidDeveloper, AWSAmplify, PhonePeUPI, ChennaiJobs, MaduraiJobs, SingaporeJobs, DubaiJobs, SaudiArabiaJobs, ImmediateJoiner -->
 
 <div align="center">
   <sub>Designed, Engineered & Security-Verified by Obaidhur Rahaman © 2026</sub>
