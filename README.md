@@ -33,7 +33,7 @@ Architected & Engineered by **[Obaidhur Rahaman](https://rahaman1721.framer.webs
 | **Android APK** | [⬇️ Download Production Release v1.1.0 (Dec 19, 2026)](https://github.com/rahaman1721/pooja-coconut-scan-ai/releases/tag/v1.1.0) | Complete 48,914,830-byte (48.91 MB) signed Android APK package with 9.11 MB MobileNetV2 TFLite model, No-Coconut 0% rejection guard, 10s audio capture, Demo/Gold/Diamond PhonePe Business UPI v2 plans, Champagne Gold / Midnight-Sapphire Diamond plan cards, AWS `ChatMessage` schema, Single-Device session guard, Cognito OTP & account-deletion continuity, and hardened `AndroidManifest` (`32/32` Vitest tests across `6` suites, `0` ESLint errors). |
 | **Admin Web Console** | [🌐 Live Enterprise Dashboard](https://pooja.globaltubingscomponents.com/admin/login) | Real-time scan telemetry, S3 Photo/Video/Audio playback, user geospatial mapping, Recharged ledger, PhonePe PG v2 webhooks & quality arbitration. |
 | **Security & Privacy** | [🛡️ SECURITY.md](SECURITY.md) · [🔒 PRIVACY.md](PRIVACY.md) | AWS Cognito `PreSignUp` trigger, single-device session enforcement, PhonePe SHA-256 webhook verification & DPDP Act 2023 compliance. |
-| **Release Changelog** | [📝 CHANGELOG.md](CHANGELOG.md) | Dec 08–13 verified updates: Gold/Diamond UI overhaul, AWS `ChatMessage` AppSync schema, cross-user purge & strict `No Coconut = 0%` checks. |
+| **Release Changelog** | [📝 CHANGELOG.md](CHANGELOG.md) | Dec 08–20 verified updates: `both` dual Buyer+Seller mode, Store Billing (`PhonePe PG v2` / `UserChoiceBilling`), `/scan-proof/:scanId`, Gold/Diamond UI, AWS `ChatMessage` & `No Coconut = 0%` checks. |
 
 <div align="center">
   <br/>
@@ -126,7 +126,8 @@ The coconut supply chain across South India (Pollachi, Kangeyam, Thanjavur, Madu
 ```mermaid
 flowchart TD
     subgraph ClientLayer ["📱 Mobile Client (React 19 + Capacitor Android/iOS)"]
-        GuestMode["⚡ Zero-Barrier Guest Scanner\n(20 Free Scans • No Auth)"]
+        GuestMode["⚡ Zero-Barrier Guest Scanner\n(25 Free Demo Scans • No Auth)"]
+        DualRole["🔀 Unified Role Router\n(Buyer • Seller • Both Dual-Role)"]
         MultimodalEngine["📸 Vision • 🎥 Video • 🎙️ Acoustic DSP\n(TensorFlow Lite INT8)"]
         PrivateSandbox[("🔒 Device-Only Private Media Vault\n(Raw Pics NEVER Leave Phone)")]
         ReportGen["Structured JSON Report Generator"]
@@ -134,7 +135,7 @@ flowchart TD
     end
 
     subgraph AWSCloud ["☁️ AWS Amplify Gen 2 Serverless Cloud"]
-        CognitoPools["Amazon Cognito Multi-Role Auth\n(Farmer / Buyer / Admin RBAC)"]
+        CognitoPools["Amazon Cognito Multi-Role Auth\n(Buyer / Seller / Both / Guest / Admin)"]
         AppSyncAPI["AWS AppSync GraphQL API\n(Real-Time WebSockets)"]
         DynamoDB[("Amazon DynamoDB\n(Scan Reports, Orders, Escrow)")]
         S3Storage[("Amazon S3\n(Encrypted Dispute Evidence Only)")]
@@ -179,48 +180,49 @@ flowchart TD
 ```
 pooja-scans-app/
 ├── amplify/                              # AWS Amplify Gen 2 Backend Infrastructure
-│   ├── auth/                             # Amazon Cognito User Pool & Role definitions
-│   ├── data/                             # DynamoDB schema & AppSync GraphQL models
-│   └── storage/                          # Amazon S3 bucket policies & secure access rules
-├── android/                              # Capacitor Android Native Project
-│   ├── app/src/main/assets/              # Bundled TFLite models (Vision & Audio CNN)
-│   └── app/src/main/java/                # Custom native audio & camera plugins
-├── public/                               # Static production assets & PWA manifest
+│   ├── auth/pre-sign-up/                 # Cognito User Pool & 1:1 Email/Phone PreSignUp Lambda
+│   ├── data/resource.ts                  # DynamoDB (8 models) & AppSync GraphQL schema ('buyer'|'seller'|'both'|'admin')
+│   ├── functions/                        # verifyPayment & payment webhook serverless handlers
+│   └── storage/                          # Amazon S3 bucket policies & 7-day media access rules
+├── android/                              # Capacitor 8 Android Native Project (targetSdk 36)
+│   ├── app/src/main/assets/              # Bundled MobileNetV2 TFLite models (Vision & Audio)
+│   └── app/src/main/java/                # Custom native audio, camera & UserChoiceBilling plugins
+├── scripts/
+│   └── build-store.mjs                   # Multi-target store builds (phonepe, playstore, playstore-ucb, appstore)
 ├── src/                                  # React 19 Application Source Code
-│   ├── assets/                           # Agricultural iconography, logos, audio test samples
 │   ├── components/                       # Modular UI Components
-│   │   ├── admin/                        # Dispute review dockets & user approval tables
-│   │   ├── buyer/                        # Order cards, filter drawers, bargain modals
-│   │   ├── chat/                         # Real-time WebSocket messaging UI
-│   │   ├── common/                       # Navigation bars, toasts, loaders, modals
-│   │   ├── guest/                        # 20-free-scan counters & zero-login dashboards
-│   │   ├── marketplace/                  # B2B product cards & mandi price trackers
+│   │   ├── admin/                        # Dispute review dockets, telemetry & quality override tables
+│   │   ├── buyer/                        # Order cards, shipping manifest, refund flows & bargain modals
+│   │   ├── chat/                         # Real-time AWS AppSync WebSocket messaging UI
+│   │   ├── common/                       # ScanPlansScreen, RechargePacksCard, LegalPages, bottom navs
+│   │   ├── guest/                        # 25-free-scan counters & zero-login GuestDashboard widgets
+│   │   ├── marketplace/                  # B2B product cards & mandi benchmark trackers
 │   │   ├── negotiation/                  # Counter-offer sliders & agreement triggers
-│   │   ├── payment/                      # 7-day escrow status & payment gateway forms
-│   │   └── scan/                         # Camera viewfinder, video HUD & acoustic mic meters
-│   ├── context/                          # Global React state (Auth, Toast, NetworkStatus)
-│   ├── graphql/                          # Auto-generated GraphQL queries, mutations, subscriptions
-│   ├── hooks/                            # Custom React Hooks
-│   │   ├── useNetworkStatus.js           # Offline / Online network watcher
-│   │   ├── usePermissions.js             # Camera & microphone permission manager
-│   │   └── useSafeBack.js                # Hardware back-button exit guard
-│   ├── pages/                            # Application View Routes
-│   │   ├── buyer/                        # Buyer Home, Marketplace, Tracking, Receipts
-│   │   ├── common/                       # GuestDashboard, Permissions, Onboarding
-│   │   ├── seller/                       # SellerHome, AddBatch, Orders, Payouts, Earnings
-│   │   └── ScanFlow.jsx                  # Unified Multimodal Scanning Interface
-│   ├── routes/                           # HashRouter route configuration & auth guards
-│   ├── services/                         # Core Business Logic & Native Bridges
-│   │   ├── awsService.js                 # AppSync & DynamoDB integration layer
-│   │   ├── deviceSessionService.js       # Local guest session & 20-free-scan tracker
-│   │   ├── offlineQueueService.js        # SQLite offline transaction sync queue
-│   │   └── paymentService.js             # Escrow milestone & Razorpay payment bindings
-│   ├── utils/                            # Audio FFT parsers, image compressors, geohashers
-│   ├── App.jsx                           # Application root with hardware back-button listener
-│   └── main.jsx                          # React 19 DOM bootstrap
-├── capacitor.config.json                 # Capacitor app ID, plugins, and splash screen configuration
-├── package.json                          # Dependencies & NPM build scripts
-└── vite.config.js                        # Vite bundler configuration & PWA worker build
+│   │   ├── payment/                      # 7-day escrow status, PhonePe & store checkout UI
+│   │   └── scan/                         # Camera viewfinder, 360° video HUD & 10s acoustic mic meters
+│   ├── hooks/                            # useNetworkStatus.js, usePermissions.js, useSafeBack.js
+│   ├── pages/                            # Application Views (Single-Role & Unified 'both' Dual-Role)
+│   │   ├── buyer/                        # Home, Marketplace, Bargain, Tracking, PhysicalReceipt, PaymentSuccess
+│   │   ├── common/                       # GuestDashboard, BatchStudio, ScanProofPage, UpgradeSubscription, AllScans
+│   │   ├── seller/                       # SellerHome, AddBatch, Listings, Orders, Payouts, SellerPremium, Certificate
+│   │   └── ScanFlow.jsx                  # Unified Multimodal Scanning Canvas (Guest, Buyer, Seller & 'both')
+│   ├── routes/                           # Role-Isolated & 'both' Dual-Role Router Tree
+│   │   ├── AppRoutes.jsx                 # Root routes (/upgrade, /payment-success) & role guards
+│   │   ├── AuthGuard.jsx                 # Enforces single role OR unified 'both' (Buyer + Seller) access
+│   │   ├── BuyerRoutes.jsx               # Buyer & 'both' role screens (/home, /market, /add-batch, /physical-receipt)
+│   │   ├── SellerRoutes.jsx              # Seller & 'both' role screens (/seller/*, /seller/premium, /seller/certificate)
+│   │   ├── CommonRoutes.jsx              # Guest, Onboarding, /scan-proof/:scanId & Play/App Store legal routes
+│   │   └── AdminRoutes.jsx / AdminGuard  # Mobile & Web Admin route protection
+│   ├── services/                         # Core Business Logic, Cloud & Billing Adapters
+│   │   ├── awsService.js                 # AppSync GraphQL, DynamoDB & S3 signed URL layer
+│   │   ├── deviceSessionService.js       # Device session guard (Guest/Buyer/Seller/Both/Gold=1, Diamond=2, Admin=5)
+│   │   ├── offlineQueueService.js        # SQLite offline transaction delta sync queue
+│   │   ├── phonepeService.js             # PhonePe Business UPI PG v2 checkout & verification
+│   │   ├── storeBillingService.js        # Google Play User Choice Billing & Apple StoreKit 2 (@capgo/native-purchases)
+│   │   └── rechargeCheckout.js / paymentService.js # Unified plan checkout & 7-day escrow flows
+│   ├── utils/                            # Audio FFT parsers, image compressors, scanLimits, PDFGenerator
+│   └── App.jsx                           # Application root with hardware back-button listener
+└── capacitor.config.json                 # Capacitor 8 app ID, native plugins & splash configuration
 ```
 
 ---
@@ -346,9 +348,6 @@ npx cap sync android
 # Open project in Android Studio for APK compilation
 npx cap open android
 ```
-
----
----
 
 ---
 
