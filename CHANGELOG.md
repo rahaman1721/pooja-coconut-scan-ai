@@ -4,6 +4,9 @@ All notable verified milestones and engineering improvements across the mobile a
 
 ## [v1.1.0 — Dec 2026 Release Series]
 
+### 21 Dec 2026 — Production Release APK Refresh (`50.21 MB`) & Verification
+- **Signed Release APK (`52,653,862` bytes / `50.21 MB`, SHA-256 `89486dd1c...`):** Re-built and published to GitHub Release `v1.1.0` bundling all `4` on-device TFLite neural network models (`vision/model.tflite`, `audio/model.tflite`, `detector/efficientdet_lite0.tflite`, `detector/mobilenet_v3_small.tflite`) alongside `both` dual-role routing, `/scan-proof/:scanId`, `UserChoiceBilling`, `UpgradeSubscription`, and hardened `AndroidManifest.xml` (`allowBackup="false"`, `usesCleartextTraffic="false"`, zero private keys).
+
 ### 20 Dec 2026 — Dual-Role `both` Routing, Store Billing Adapter & 7-Day QR Scan Proof
 - **`both` Dual Buyer + Seller Mode (`AuthGuard.jsx`):** Unlocked simultaneous Buyer (`/home`, `/market`, `/add-batch`, `/physical-receipt`, `/refund-request`) and Seller (`/seller/*`, `/seller/premium`, `/seller/all-scans`) route access under a single authenticated session alongside `25`-scan Demo guest onboarding.
 - **Dual-Mode Store Billing (`storeBillingService.js`):** Integrated **PhonePe Business UPI PG v2**, **Google Play User Choice Billing** (`@capgo/native-purchases` + `UserChoiceBilling`), and **Apple StoreKit 2** across `/upgrade` (`UpgradeSubscription.jsx`) and `/payment-success` (`PaymentSuccess.jsx`).

@@ -30,10 +30,10 @@ Architected & Engineered by **[Obaidhur Rahaman](https://rahaman1721.framer.webs
 
 | Artifact | Production Link | Description |
 |---|---|---|
-| **Android APK** | [⬇️ Download Production Release v1.1.0 (Dec 19, 2026)](https://github.com/rahaman1721/pooja-coconut-scan-ai/releases/tag/v1.1.0) | Complete 48,914,830-byte (48.91 MB) signed Android APK package with 9.11 MB MobileNetV2 TFLite model, No-Coconut 0% rejection guard, 10s audio capture, Demo/Gold/Diamond PhonePe Business UPI v2 plans, Champagne Gold / Midnight-Sapphire Diamond plan cards, AWS `ChatMessage` schema, Single-Device session guard, Cognito OTP & account-deletion continuity, and hardened `AndroidManifest` (`32/32` Vitest tests across `6` suites, `0` ESLint errors). |
+| **Android APK** | [⬇️ Download Production Release v1.1.0 (Dec 21, 2026)](https://github.com/rahaman1721/pooja-coconut-scan-ai/releases/tag/v1.1.0) | Complete **52,653,862-byte (`50.21 MB`)** signed Android APK package bundling **4 on-device TFLite models** (`vision` `9.11 MB`, `audio` `5.77 MB`, `efficientdet_lite0` `4.60 MB`, `mobilenet_v3_small` `4.12 MB`), unified **`both` dual Buyer+Seller routing**, `25`-scan Demo onboarding, `/scan-proof/:scanId` 7-day QR proofs, **PhonePe PG v2 + Google Play User Choice Billing + StoreKit 2**, `NO_COCONUT_DETECTED (0%)` rejection gate, Cognito `PreSignUp` 1:1 Lambda, Single-Device session guard, and hardened `AndroidManifest` (`32/32` Vitest tests, `0` ESLint errors). |
 | **Admin Web Console** | [🌐 Live Enterprise Dashboard](https://pooja.globaltubingscomponents.com/admin/login) | Real-time scan telemetry, S3 Photo/Video/Audio playback, user geospatial mapping, Recharged ledger, PhonePe PG v2 webhooks & quality arbitration. |
 | **Security & Privacy** | [🛡️ SECURITY.md](SECURITY.md) · [🔒 PRIVACY.md](PRIVACY.md) | AWS Cognito `PreSignUp` trigger, single-device session enforcement, PhonePe SHA-256 webhook verification & DPDP Act 2023 compliance. |
-| **Release Changelog** | [📝 CHANGELOG.md](CHANGELOG.md) | Dec 08–20 verified updates: `both` dual Buyer+Seller mode, Store Billing (`PhonePe PG v2` / `UserChoiceBilling`), `/scan-proof/:scanId`, Gold/Diamond UI, AWS `ChatMessage` & `No Coconut = 0%` checks. |
+| **Release Changelog** | [📝 CHANGELOG.md](CHANGELOG.md) | Dec 08–21 verified updates: `50.21 MB` APK refresh (`4` TFLite models), `both` dual Buyer+Seller mode, Store Billing (`PhonePe PG v2` / `UserChoiceBilling`), `/scan-proof/:scanId`, Gold/Diamond UI, AWS `ChatMessage` & `No Coconut = 0%` checks. |
 
 <div align="center">
   <br/>
