@@ -1,17 +1,17 @@
 # Architecture Overview — pooja-coconut-scan-ai
 
 > **Project:** 🥥 Pooja Coconut Scan AI — Multimodal Edge AI Agricultural Platform  
-> **Classification:** AgriTech Edge AI Mobile & Enterprise Cloud Platform  
-> **Last Verified:** 2026-12-21
+> **Maintainer:** Obaidhur Rahaman A  
+> **Classification:** AgriTech Edge AI Mobile & Enterprise Cloud Showcase & APK Release  
+> **Last Verified:** 2026-12-25
 
 ## 1. System Structure
-- **Repository Footprints:** `18` tracked files across top-level directories:
-- `.github/`
-- `apk/`
-- `assets/`
-- `docs/`
-- **Detected Stack & Libraries:** Static HTML/CSS/SVG & Markdown documentation assets
-- **Automation & CI:** Planned repository hygiene validation workflow
+- **Repository Footprints:** Organized across top-level directories:
+- `.github/` (`workflows/hygiene.yml`)
+- `apk/` (`PoojaCoconutScanAI.apk` v1.1.0)
+- `assets/` & `docs/`
+- **Detected Stack & Libraries:** React 19 · Capacitor 8 · TensorFlow Lite · AWS Amplify Gen 2 (showcase & APK binary distribution)
+- **Automation & CI:** Active repository hygiene validation workflow (`.github/workflows/hygiene.yml`)
 
 ## 2. Logical Data & Control Flow
 
