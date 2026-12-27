@@ -1,0 +1,27 @@
+name: Release APK Sync
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apk/PoojaCoconutScanAI.apk"
+      - ".github/workflows/release-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Upload latest PoojaCoconutScanAI.apk to Release v1.1.0
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          test -f apk/PoojaCoconutScanAI.apk
+          gh release upload v1.1.0 apk/PoojaCoconutScanAI.apk --clobber
+          gh release edit v1.1.0 \
+            --title "v1.1.0 — Pooja Coconut Scan AI (Dec 27 Build · 51.94 MB)" \
+            --notes "Signed Android Release APK (54,462,857 bytes / 51.94 MB) bundling 4 on-device TFLite models (vision, audio, efficientdet_lite0, mobilenet_v3_small), dual both Buyer+Seller routing, PhonePe PG v2 + Google Play User Choice Billing, /scan-proof QR certificates, and Cognito PreSignUp security guards."
