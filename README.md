@@ -19,7 +19,7 @@
 
 <br/>
 
-Architected & Engineered by **[Obaidhur Rahaman A](https://rahaman1721.framer.website)** · Full Stack Developer & UI/UX Designer  
+Architected & Engineered by **[Obaidhur Rahaman A](https://rahaman1721.framer.website)** · Mobile App Developer (Android Production · iOS In Development) · Full Stack Developer & UI/UX Designer  
 *Transforming the multi-billion dollar South Indian coconut supply chain via edge computing, acoustic spectrometry, and unforgeable digital certificates.*
 
 </div>
@@ -353,7 +353,7 @@ npx cap open android
 
 ## 👨‍💻 Author, Engineering Scope & Hiring Availability
 
-**Obaidhur Rahaman A** — **Hybrid Mobile & Edge AI Engineer (React 19 · Capacitor 8 · TensorFlow Lite · AWS)**  
+**Obaidhur Rahaman A** — **Mobile App Developer (Android Production · iOS In Development) · Hybrid Edge AI & Full-Stack Engineer (React 19 · Capacitor 8 · TensorFlow Lite · AWS)**  
 **Education:** B.E. ECE (Anna University Regional Campus Madurai) · Diploma CSE · Webflow & UI/UX Certified  
 **Languages:** Tamil · English · Hindi  
 
