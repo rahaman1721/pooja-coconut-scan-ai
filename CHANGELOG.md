@@ -4,6 +4,10 @@ All notable verified milestones and engineering improvements across the mobile a
 
 ## [v1.1.0 — Dec 2026 Release Series]
 
+### 27 Dec 2026 — Production Release APK Refresh (`51.94 MB`) & Security Audit
+- **Signed Release APK (`54,462,857` bytes / `51.94 MB`, SHA-256 `471d330fc...`):** Updated `apk/PoojaCoconutScanAI.apk` and GitHub Release `v1.1.0` asset bundling all `4` on-device TFLite models (`vision` `8.69 MB`, `audio` `5.50 MB`, `efficientdet_lite0` `4.39 MB`, `mobilenet_v3_small` `3.93 MB`).
+- **APK Security Verification:** Audited all `770` APK entries & `99` bundled JS chunks (`0` `.env` files, `0` hardcoded secrets/private keys).
+
 ### 21 Dec 2026 — Production Release APK Refresh (`50.21 MB`) & Verification
 - **Signed Release APK (`52,653,862` bytes / `50.21 MB`, SHA-256 `89486dd1c...`):** Re-built and published to GitHub Release `v1.1.0` bundling all `4` on-device TFLite neural network models (`vision/model.tflite`, `audio/model.tflite`, `detector/efficientdet_lite0.tflite`, `detector/mobilenet_v3_small.tflite`) alongside `both` dual-role routing, `/scan-proof/:scanId`, `UserChoiceBilling`, `UpgradeSubscription`, and hardened `AndroidManifest.xml` (`allowBackup="false"`, `usesCleartextTraffic="false"`, zero private keys).
 
