@@ -19,7 +19,7 @@
 
 <br/>
 
-Architected & Engineered by **[Obaidhur Rahaman](https://rahaman1721.framer.website)** · Full Stack Developer & UI/UX Designer  
+Architected & Engineered by **[Obaidhur Rahaman A](https://rahaman1721.framer.website)** · Full Stack Developer & UI/UX Designer  
 *Transforming the multi-billion dollar South Indian coconut supply chain via edge computing, acoustic spectrometry, and unforgeable digital certificates.*
 
 </div>
@@ -30,10 +30,10 @@ Architected & Engineered by **[Obaidhur Rahaman](https://rahaman1721.framer.webs
 
 | Artifact | Production Link | Description |
 |---|---|---|
-| **Android APK** | [⬇️ Download Production Release v1.1.0 (Dec 21, 2026)](https://github.com/rahaman1721/pooja-coconut-scan-ai/releases/tag/v1.1.0) | Complete **52,653,862-byte (`50.21 MB`)** signed Android APK package bundling **4 on-device TFLite models** (`vision` `9.11 MB`, `audio` `5.77 MB`, `efficientdet_lite0` `4.60 MB`, `mobilenet_v3_small` `4.12 MB`), unified **`both` dual Buyer+Seller routing**, `25`-scan Demo onboarding, `/scan-proof/:scanId` 7-day QR proofs, **PhonePe PG v2 + Google Play User Choice Billing + StoreKit 2**, `NO_COCONUT_DETECTED (0%)` rejection gate, Cognito `PreSignUp` 1:1 Lambda, Single-Device session guard, and hardened `AndroidManifest` (`32/32` Vitest tests, `0` ESLint errors). |
+| **Android APK** | [⬇️ Download Production Release v1.1.0 (Dec 27, 2026)](https://github.com/rahaman1721/pooja-coconut-scan-ai/releases/tag/v1.1.0) | Complete **54,462,857-byte (`51.94 MB`)** signed Android APK package bundling **4 on-device TFLite models** (`vision` `8.69 MB`, `audio` `5.50 MB`, `efficientdet_lite0` `4.39 MB`, `mobilenet_v3_small` `3.93 MB`), unified **`both` dual Buyer+Seller routing**, `25`-scan Demo onboarding, `/scan-proof/:scanId` 7-day QR proofs, **PhonePe PG v2 + Google Play User Choice Billing + StoreKit 2**, `NO_COCONUT_DETECTED (0%)` rejection gate, Cognito `PreSignUp` 1:1 Lambda, Single-Device session guard, and hardened `AndroidManifest` (`32/32` Vitest tests, `0` ESLint errors). |
 | **Admin Web Console** | [🌐 Live Enterprise Dashboard](https://pooja.globaltubingscomponents.com/admin/login) | Real-time scan telemetry, S3 Photo/Video/Audio playback, user geospatial mapping, Recharged ledger, PhonePe PG v2 webhooks & quality arbitration. |
 | **Security & Privacy** | [🛡️ SECURITY.md](SECURITY.md) · [🔒 PRIVACY.md](PRIVACY.md) | AWS Cognito `PreSignUp` trigger, single-device session enforcement, PhonePe SHA-256 webhook verification & DPDP Act 2023 compliance. |
-| **Release Changelog** | [📝 CHANGELOG.md](CHANGELOG.md) | Dec 08–21 verified updates: `50.21 MB` APK refresh (`4` TFLite models), `both` dual Buyer+Seller mode, Store Billing (`PhonePe PG v2` / `UserChoiceBilling`), `/scan-proof/:scanId`, Gold/Diamond UI, AWS `ChatMessage` & `No Coconut = 0%` checks. |
+| **Release Changelog** | [📝 CHANGELOG.md](CHANGELOG.md) | Dec 08–27 verified updates: `51.94 MB` APK refresh (`4` TFLite models), `both` dual Buyer+Seller mode, Store Billing (`PhonePe PG v2` / `UserChoiceBilling`), `/scan-proof/:scanId`, Gold/Diamond UI, AWS `ChatMessage` & `No Coconut = 0%` checks. |
 
 <div align="center">
   <br/>
@@ -353,7 +353,7 @@ npx cap open android
 
 ## 👨‍💻 Author, Engineering Scope & Hiring Availability
 
-**Obaidhur Rahaman** — **Hybrid Mobile & Edge AI Engineer (React 19 · Capacitor 8 · TensorFlow Lite · AWS)**  
+**Obaidhur Rahaman A** — **Hybrid Mobile & Edge AI Engineer (React 19 · Capacitor 8 · TensorFlow Lite · AWS)**  
 **Education:** B.E. ECE (Anna University Regional Campus Madurai) · Diploma CSE · Webflow & UI/UX Certified  
 **Languages:** Tamil · English · Hindi  
 
@@ -379,5 +379,5 @@ npx cap open android
 <!-- Technical & Role Keywords: MobileAppDeveloper, HybridAppDeveloper, Capacitor, React19, TensorFlowLite, EdgeAI, AndroidDeveloper, AWSAmplify, PhonePeUPI, ChennaiJobs, MaduraiJobs, SingaporeJobs, DubaiJobs, SaudiArabiaJobs, ImmediateJoiner -->
 
 <div align="center">
-  <sub>Designed, Engineered & Security-Verified by Obaidhur Rahaman © 2026</sub>
+  <sub>Designed, Engineered & Security-Verified by Obaidhur Rahaman A © 2026</sub>
 </div>
